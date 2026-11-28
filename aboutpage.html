@@ -1,11 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Section</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f7ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, p {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            background: #dceeff;
+            transform: translateY(-5px);
+        }
+
+        button {
+            background: #1674b8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            background: white;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        @media(max-width: 600px) {
+            .services {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-<body><h1></h1>
-    
+
+<body>
+
+<div class="container">
+
+    <h1>Medical Assistance</h1>
+    <p>How can we help you today?</p>
+
+    <div class="services">
+
+        <div class="card" onclick="showInfo('doctor')">
+            <h2>🩺</h2>
+            <h3>Find a Doctor</h3>
+            <p>Find medical specialists.</p>
+        </div>
+
+        <div class="card" onclick="showInfo('emergency')">
+            <h2>🚑</h2>
+            <h3>Emergency Help</h3>
+            <p>Emergency contact details.</p>
+        </div>
+
+        <div class="card" onclick="showInfo('medicine')">
+            <h2>💊</h2>
+            <h3>Medicine Info</h3>
+            <p>Basic medicine information.</p>
+        </div>
+
+        <div class="card" onclick="showInfo('health')">
+            <h2>❤️</h2>
+            <h3>Health Tips</h3>
+            <p>Stay healthy and safe.</p>
+        </div>
+
+    </div>
+
+    <div id="result">
+        <h2 id="heading"></h2>
+        <p id="description"></p>
+        <button onclick="closeInfo()">Close</button>
+    </div>
+
+</div>
+
+<script>
+
+    function showInfo(type) {
+
+        let heading = document.getElementById("heading");
+        let description = document.getElementById("description");
+        let result = document.getElementById("result");
+
+        if (type == "doctor") {
+            heading.innerHTML = "Find a Doctor";
+            description.innerHTML =
+            "Explore general physicians, cardiologists, dentists and other specialists.";
+        }
+
+        else if (type == "emergency") {
+            heading.innerHTML = "Emergency Assistance";
+            description.innerHTML =
+            "For emergencies in India, call 112 or seek immediate medical help.";
+        }
+
+        else if (type == "medicine") {
+            heading.innerHTML = "Medicine Information";
+            description.innerHTML =
+            "Always consult a healthcare professional before taking medicines.";
+        }
+
+        else if (type == "health") {
+            heading.innerHTML = "Health Tips";
+            description.innerHTML =
+            "Eat a balanced diet, stay hydrated, sleep well and exercise regularly.";
+        }
+
+        result.style.display = "block";
+    }
+
+    function closeInfo() {
+        document.getElementById("result").style.display = "none";
+    }
+
+</script>
+
 </body>
 </html>
