@@ -3,261 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Symptom Helper – Find the Right Doctor</title>
+<title>Symptom Checker | Medical Assistance</title>
 <style>
-  :root{--bg:#eef7ff;--card:#ffffff;--ink:#183153;--muted:#526477;--brand:#087db8;--brand-d:#06699d;--warn:#c2410c;--danger:#b91c1c;--line:#d5e5f2;--r:18px}
-  *{box-sizing:border-box}
+:root{--bg:#f5faf8;--card:#fff;--ink:#12302c;--muted:#53706b;--brand:#0f766e;--brand2:#115e59;--accent:#c2462b;--soft:#dff3ee;--line:#d3e8e2;--shadow:0 12px 30px rgba(15,70,62,.09)}
+[data-theme=dark]{--bg:#0c1917;--card:#132624;--ink:#e8f5f2;--muted:#a3bfb9;--brand:#2dd4bf;--brand2:#5eead4;--accent:#ff8a6b;--soft:#17332f;--line:#234641;--shadow:0 12px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:14px max(16px,calc((100% - 1120px)/2))}
+.logo{font-weight:800;font-size:1.2rem;color:var(--brand);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:6px}nav a{text-decoration:none;color:var(--ink);padding:7px 14px;border-radius:99px;font-weight:600}
+nav a:hover,nav a[aria-current=page]{background:var(--soft);color:var(--brand)}
+.icon-btn{background:var(--soft);color:var(--ink);border:0;border-radius:12px;width:42px;height:42px;font-size:1.2rem;cursor:pointer}#menuBtn{display:none}
+.wrap{max-width:1152px;margin:auto;padding:0 16px}section{padding:56px 0}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+.photo{border-radius:28px;box-shadow:var(--shadow);width:100%;height:380px;object-fit:cover;background:linear-gradient(135deg,var(--soft),var(--line))}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.12;margin:14px 0 18px}h1 span{color:var(--brand)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;margin-bottom:10px}h3{margin-bottom:6px}
+.center{text-align:center}.muted,.card p,.lead{color:var(--muted)}.lead{font-size:1.12rem;margin-bottom:14px}
+.tag{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:.8rem;letter-spacing:.08em;padding:6px 14px;border-radius:99px}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:2px solid var(--brand);border-radius:99px;padding:11px 24px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:10px 8px 0 0;transition:.2s}
+[data-theme=dark] .btn{color:#062b26}.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.ghost,[data-theme=dark] .btn.ghost{background:transparent;color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.thumb{width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px;background:var(--soft)}
+.band{background:var(--brand2);color:#fff;border-radius:28px;text-align:center;padding:40px 22px;margin:30px 0}
+[data-theme=dark] .band{background:var(--soft);color:var(--ink)}.band .btn{background:#fff;border-color:#fff;color:#115e59}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-top:12px}summary{font-weight:700;cursor:pointer}details p{color:var(--muted);margin-top:8px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:110px;resize:vertical}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{border-top:1px solid var(--line);text-align:center;padding:30px 16px;color:var(--muted);font-size:.93rem;margin-top:30px}
+@media(max-width:800px){.split{grid-template-columns:1fr}.photo{height:260px}section{padding:36px 0}#menuBtn{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--card);padding:12px 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}}
 
-  body{
-    margin:0;
-    font-family:"Segoe UI",Arial,sans-serif;
-    color:var(--ink);
-    line-height:1.55;
-    background:
-      radial-gradient(circle at 7% 12%, rgba(91,184,240,.16) 0 90px, transparent 91px),
-      radial-gradient(circle at 94% 20%, rgba(91,184,240,.13) 0 125px, transparent 126px),
-      radial-gradient(circle at 8% 92%, rgba(91,184,240,.12) 0 150px, transparent 151px),
-      radial-gradient(circle at 96% 90%, rgba(91,184,240,.14) 0 115px, transparent 116px),
-      linear-gradient(135deg,#eaf6ff 0%,#f8fcff 48%,#eaf6ff 100%);
-    background-attachment:fixed;
-    position:relative;
-    overflow-x:hidden;
-  }
-  body:before,body:after{
-    content:"✚";
-    position:fixed;
-    z-index:0;
-    color:rgba(35,151,218,.12);
-    font-size:150px;
-    font-weight:700;
-    pointer-events:none;
-  }
-  body:before{left:2%;top:12%}
-  body:after{right:3%;bottom:8%;font-size:180px}
-  .assist{
-    max-width:980px;
-    margin:64px auto;
-    padding:0 22px;
-    position:relative;
-    z-index:1;
-  }
-  .assist h2{
-    font-size:clamp(2rem,4vw,2.8rem);
-    text-align:center;
-    color:#087db8;
-    margin:0 0 8px;
-    letter-spacing:-.6px;
-  }
-  .assist .sub{
-    text-align:center;
-    color:#526477;
-    font-size:1.05rem;
-    margin:0 auto 28px;
-    max-width:760px;
-  }
-  .card{
-    background:rgba(255,255,255,.94);
-    border:1px solid #d5e5f2;
-    border-radius:20px;
-    padding:26px;
-    box-shadow:0 12px 32px rgba(24,72,112,.09);
-    margin-bottom:20px;
-    backdrop-filter:blur(3px);
-  }
-  label{font-weight:650;display:block;margin-bottom:8px;color:#183153}
-  textarea,select,input{
-    width:100%;padding:13px 15px;border:1px solid #cbddeb;
-    border-radius:12px;font:inherit;background:#fbfdff;color:#183153;
-  }
-  textarea{min-height:120px;resize:vertical}
-  textarea:focus,select:focus,input:focus{outline:2px solid #168ac5;border-color:transparent}
-  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:18px}
-  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
-  .chip{
-    border:1px solid #9ccdf0;background:#f8fcff;color:#0875b3;
-    border-radius:999px;padding:7px 15px;cursor:pointer;font-size:.92rem;
-    transition:.2s ease;
-  }
-  .chip:hover{border-color:#087db8;background:#eaf6ff}
-  .btn{
-    background:#087db8;color:#fff;border:0;border-radius:999px;
-    padding:13px 26px;font:inherit;font-weight:650;cursor:pointer;margin-top:18px;
-    box-shadow:0 5px 13px rgba(8,125,184,.16);
-  }
-  .btn:hover{background:#06699d}
-  .btn.ghost{background:#fff;color:#087db8;border:1px solid #087db8;box-shadow:none}
-  .hidden{display:none}
-  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:10px}
-  .b-minor{background:#dcfce7;color:#166534}.b-moderate{background:#ffedd5;color:#c2410c}.b-emergency{background:#fee2e2;color:#b91c1c}
-  .emergency{border:2px solid #b91c1c;background:#fff5f5}
-  .otc li{margin-bottom:8px}
-  .doc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #dce8f0}
-  .doc:first-of-type{border-top:0}
-  .doc small{color:var(--muted)}
-  .doc a{white-space:nowrap;color:#087db8;font-weight:650;text-decoration:none}
-  .note{font-size:.85rem;color:var(--muted);margin-top:14px}
-  .err{color:#b91c1c;font-size:.9rem;margin-top:8px}
-  #symptomForm>.btn{display:block;margin:22px auto 0;min-width:240px}
-  #result{margin-top:22px}
-  @media(max-width:640px){
-    .row{grid-template-columns:1fr}
-    .assist{margin:38px auto}
-    .card{padding:19px}
-    .assist h2{font-size:1.8rem}
-    .doc{align-items:flex-start;flex-direction:column}
-  }
-
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.chip{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin:10px 6px 0 0;cursor:pointer;font:inherit}
+#result .card{margin-top:20px}#result ul{padding-left:20px}#formErr{color:var(--accent);font-weight:700}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:6px 0 14px}
+.alert{border:3px solid var(--accent)!important}
 </style>
 </head>
 <body>
-<section class="assist" id="symptom-helper">
-  <h2>Tell us what's wrong</h2>
-  <p class="sub">Describe your symptoms. We'll suggest the right kind of doctor near you, and simple remedies for minor problems.</p>
+<header>
+<a class="logo" href="index.html">🩺 Medical Assistance</a>
+<nav id="nav"><a href="index.html">Home</a><a href="homepage.html">About</a><a href="informationpage.html" aria-current=page>Symptom Checker</a><a href="aboutpage.html">Contact</a></nav>
+<button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">🌙</button>
+<button class="icon-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+<main class="wrap">
 
-  <form class="card" id="symptomForm">
-    <label for="symptoms">What are you feeling?</label>
-    <textarea id="symptoms" placeholder="e.g. I have a headache and mild fever since yesterday"></textarea>
-    <div class="chips" id="chips"></div>
-    <div class="row">
-      <div><label for="age">Age</label><input id="age" type="number" min="0" max="120" placeholder="30"></div>
-      <div><label for="duration">How long?</label>
-        <select id="duration"><option value="1">Less than a day</option><option value="2">1–3 days</option><option value="3">More than 3 days</option><option value="4">More than 2 weeks</option></select></div>
-      <div><label for="severity">How bad?</label>
-        <select id="severity"><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select></div>
-    </div>
-    <p class="err hidden" id="formErr">Please describe your symptoms first.</p>
-    <button class="btn" type="submit">Check my symptoms</button>
-  </form>
-
-  <div id="result" class="hidden"></div>
+<section style="max-width:860px;margin:auto">
+<div class="center"><span class="tag">SYMPTOM CHECKER</span><h1>Tell us <span>what's wrong</span></h1>
+<p class="lead">Describe your symptoms in English. We'll suggest the kind of doctor to see and basic care for minor problems.</p></div>
+<form class="card" id="symptomForm" novalidate>
+<label for="symptoms">What are you feeling?</label><textarea id="symptoms" placeholder="e.g. I have a headache and mild fever since yesterday"></textarea>
+<div id="chips"></div>
+<div class="row"><div><label for="age">Age (years)</label><input id="age" type="number" min="0" max="120" placeholder="30"></div>
+<div><label for="duration">How long?</label><select id="duration"><option value="1">Less than a day</option><option value="2">1–3 days</option><option value="3">More than 3 days</option><option value="4">More than 2 weeks</option></select></div>
+<div><label for="severity">How bad?</label><select id="severity"><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select></div></div>
+<p id="formErr" role="alert"></p>
+<button class="btn" type="submit">Check my symptoms</button><button class="btn ghost" type="reset">Clear</button>
+</form>
+<div id="result" aria-live="polite"></div>
 </section>
 
+</main>
+<footer>Educational information only. Not a substitute for professional medical advice.<br>Emergency in India: <a href="tel:112">112</a><br>© 2026 Medical Assistance</footer>
 <script>
-(function(){
-  // Red-flag phrases -> emergency
-  const EMERGENCY = ["chest pain","can't breathe","cannot breathe","difficulty breathing","shortness of breath","unconscious","fainted","seizure","stroke","face drooping","slurred speech","severe bleeding","vomiting blood","blood in vomit","suicid","overdose","poison","heart attack","paralysis","severe burn","head injury"];
+const root=document.documentElement,tb=document.getElementById('themeBtn'),mb=document.getElementById('menuBtn'),nv=document.getElementById('nav');
+function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
+let saved;try{saved=localStorage.getItem('theme')}catch(e){}
+setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+mb.onclick=()=>mb.setAttribute('aria-expanded',nv.classList.toggle('open'));
+nv.onclick=()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded','false')};
 
-  // Conditions: keywords, specialist, whether minor, OTC advice
-  const CONDITIONS = [
-    {name:"Common cold / flu",keys:["cold","runny nose","sneez","cough","sore throat","flu","blocked nose","congestion"],doctor:"General Physician",minor:true,
-     otc:["Paracetamol (acetaminophen) for aches or fever, as directed on the pack","Saline nasal spray or steam inhalation for a blocked nose","Warm salt-water gargles and throat lozenges","Plenty of fluids and rest"]},
-    {name:"Fever",keys:["fever","temperature","chills"],doctor:"General Physician",minor:true,
-     otc:["Paracetamol or ibuprofen, following the label dose","Drink lots of fluids, wear light clothing","See a doctor if fever is above 39.5°C (103°F) or lasts more than 3 days"]},
-    {name:"Headache",keys:["headache","head ache","migraine","head pain"],doctor:"Neurologist",minor:true,
-     otc:["Paracetamol or ibuprofen as directed","Rest in a quiet, dark room","Stay hydrated and limit screen time"]},
-    {name:"Acidity / indigestion",keys:["acidity","heartburn","indigestion","gas","bloating","acid reflux"],doctor:"Gastroenterologist",minor:true,
-     otc:["Antacids (e.g. calcium carbonate or magnesium hydroxide)","Avoid spicy, oily food and late-night meals","Eat smaller meals and don't lie down right after eating"]},
-    {name:"Diarrhoea / stomach upset",keys:["diarrh","loose motion","stomach upset","stomach ache","stomach pain","vomit","nausea"],doctor:"Gastroenterologist",minor:true,
-     otc:["Oral rehydration salts (ORS) after every loose stool","Light food like rice, banana, toast","Loperamide for adults only, if no fever or blood in stool"]},
-    {name:"Allergy",keys:["allerg","itch","hives","rash","watery eyes"],doctor:"Dermatologist",minor:true,
-     otc:["Antihistamines such as cetirizine or loratadine","Calamine lotion for itchy skin","Avoid the suspected trigger"]},
-    {name:"Muscle or joint pain",keys:["back pain","joint pain","muscle pain","sprain","knee pain","neck pain","shoulder pain"],doctor:"Orthopedist",minor:true,
-     otc:["Ibuprofen or a pain-relief gel on the area","Rest, ice for the first 48 hours, then warm compress","Gentle stretching once pain eases"]},
-    {name:"Toothache",keys:["tooth","teeth","gum","dental"],doctor:"Dentist",minor:true,
-     otc:["Paracetamol or ibuprofen for pain","Warm salt-water rinse","Clove oil on the sore tooth"]},
-    {name:"Eye problem",keys:["eye","vision","blurry"],doctor:"Ophthalmologist",minor:false,otc:["Lubricating eye drops for dry, tired eyes only"]},
-    {name:"Ear problem",keys:["ear","hearing"],doctor:"ENT Specialist",minor:false,otc:[]},
-    {name:"Skin condition",keys:["acne","pimple","eczema","skin","hair fall"],doctor:"Dermatologist",minor:false,otc:["Gentle cleanser and fragrance-free moisturiser"]},
-    {name:"Heart-related symptoms",keys:["palpitation","heart","blood pressure","bp"],doctor:"Cardiologist",minor:false,otc:[]},
-    {name:"Breathing / lung issue",keys:["asthma","wheez","breath"],doctor:"Pulmonologist",minor:false,otc:[]},
-    {name:"Urinary problem",keys:["urine","urinat","burning pee","kidney"],doctor:"Urologist",minor:false,otc:["Drink plenty of water"]},
-    {name:"Women's health",keys:["period","menstru","pregnan","pelvic"],doctor:"Gynecologist",minor:false,otc:[]},
-    {name:"Mental health",keys:["anxiety","stress","depress","can't sleep","insomnia","panic"],doctor:"Psychiatrist",minor:false,otc:[]},
-    {name:"Diabetes / sugar",keys:["sugar","diabet","thirsty"],doctor:"Endocrinologist",minor:false,otc:[]}
-  ];
-
-  const QUICK = ["Headache","Fever","Cough","Stomach ache","Acidity","Back pain","Toothache","Rash"];
-  const $ = id => document.getElementById(id);
-  const chips = $("chips"), result = $("result");
-
-  QUICK.forEach(q=>{
-    const b=document.createElement("button");b.type="button";b.className="chip";b.textContent="+ "+q;
-    b.onclick=()=>{const t=$("symptoms");t.value=(t.value?t.value.trim()+", ":"")+q.toLowerCase();t.focus();};
-    chips.appendChild(b);
-  });
-
-  function analyse(text){
-    const t=text.toLowerCase();
-    if(EMERGENCY.some(k=>t.includes(k))) return {emergency:true};
-    const matches=CONDITIONS.map(c=>({c,score:c.keys.filter(k=>t.includes(k)).length})).filter(m=>m.score>0).sort((a,b)=>b.score-a.score);
-    return {emergency:false,matches:matches.map(m=>m.c)};
-  }
-
-  function mapsLink(query,coords){
-    const q=encodeURIComponent(query+" near me");
-    return coords?`https://www.google.com/maps/search/${encodeURIComponent(query)}/@${coords.lat},${coords.lng},14z`:`https://www.google.com/maps/search/${q}`;
-  }
-
-  function renderDoctors(specialists,coords){
-    const box=$("docList");
-    box.innerHTML=specialists.map(s=>`
-      <div class="doc"><div><strong>${s}</strong><br><small>${coords?"Searching near your current location":"Searching near you"}</small></div>
-      <a href="${mapsLink(s,coords)}" target="_blank" rel="noopener">Find nearest →</a></div>`).join("")+
-      `<div class="doc"><div><strong>Hospital / Clinic</strong><br><small>Nearest general hospital</small></div>
-      <a href="${mapsLink("hospital",coords)}" target="_blank" rel="noopener">Find nearest →</a></div>`;
-  }
-
-  function locate(specialists){
-    const s=$("locStatus");
-    if(!navigator.geolocation){s.textContent="Location isn't supported in this browser.";return;}
-    s.textContent="Getting your location…";
-    navigator.geolocation.getCurrentPosition(
-      p=>{s.textContent="✓ Using your current location.";renderDoctors(specialists,{lat:p.coords.latitude.toFixed(5),lng:p.coords.longitude.toFixed(5)});},
-      ()=>{s.textContent="Location not allowed – results will use your general area.";}
-    );
-  }
-
-  $("symptomForm").addEventListener("submit",e=>{
-    e.preventDefault();
-    const text=$("symptoms").value.trim();
-    $("formErr").classList.toggle("hidden",!!text);
-    if(!text) return;
-    const sev=+$("severity").value, dur=+$("duration").value, age=+$("age").value||30;
-    const r=analyse(text);
-
-    if(r.emergency){
-      result.innerHTML=`<div class="card emergency"><span class="badge b-emergency">EMERGENCY</span>
-        <h3>Please get help right now</h3>
-        <p>Your symptoms may be serious. Call your local emergency number immediately (112 in India / Europe, 911 in the US) or go to the nearest emergency room.</p>
-        <a class="btn" style="display:inline-block;text-decoration:none" href="tel:112">Call 112</a>
-        <a class="btn ghost" style="display:inline-block;text-decoration:none" href="${mapsLink("emergency hospital")}" target="_blank" rel="noopener">Nearest hospital</a></div>`;
-      result.classList.remove("hidden");result.scrollIntoView({behavior:"smooth"});return;
-    }
-
-    const m=r.matches;
-    const top=m[0];
-    const specialists=[...new Set(m.length?m.slice(0,3).map(c=>c.doctor):["General Physician"])];
-    const vulnerable=age<5||age>65;
-    const isMinor=top&&m.every(c=>c.minor)&&sev<3&&dur<4&&!vulnerable;
-    const level=isMinor?"minor":(sev===3?"emergency":"moderate");
-    const label={minor:"Likely minor",moderate:"See a doctor",emergency:"See a doctor today"}[level];
-
-    let otcHtml="";
-    if(isMinor){
-      const tips=[...new Set(m.flatMap(c=>c.otc))];
-      otcHtml=`<div class="card otc"><h3>💊 Over-the-counter relief you can try</h3><ul>${tips.map(t=>`<li>${t}</li>`).join("")}</ul>
-        <p class="note">Read the label and check with a pharmacist, especially if you're pregnant, take other medicines or have allergies. See a doctor if you don't feel better in 2–3 days.</p></div>`;
-    }
-
-    result.innerHTML=`
-      <div class="card"><span class="badge b-${level}">${label}</span>
-        <h3>${top?"Possibly: "+m.slice(0,2).map(c=>c.name).join(" or "):"We couldn't match your symptoms exactly"}</h3>
-        <p>${isMinor?"This sounds like a minor problem you can usually manage at home. If it gets worse, see a doctor.":
-          (vulnerable&&top&&top.minor?"Because of age, it's safer to have a doctor check this.":"We recommend you consult a "+specialists[0]+".")}</p>
-      </div>
-      ${otcHtml}
-      <div class="card"><h3>🩺 Nearest doctors for you</h3>
-        <p id="locStatus" class="note" style="margin-top:0"></p>
-        <div id="docList"></div>
-        <button class="btn ghost" type="button" id="locBtn">📍 Use my location</button>
-      </div>
-      <p class="note">This tool gives general information only and is not a medical diagnosis.</p>`;
-    renderDoctors(specialists,null);
-    $("locBtn").onclick=()=>locate(specialists);
-    result.classList.remove("hidden");
-    result.scrollIntoView({behavior:"smooth"});
-  });
-})();
+const EMERGENCY=[/chest (pain|tightness|pressure)/,/pain in (my |the )?chest/,/can'?t breathe|cannot breathe|(difficulty|trouble) (in )?breathing|shortness of breath|breathless/,/unconscious|fainted|seizure|fits\b|stroke|face drooping|slurred speech|paraly/,/severe (bleeding|burn)|(vomiting|coughing) (up )?blood|blood in (my )?(vomit|stool)/,/overdose|poison|heart attack|head injury|snake ?bite/];
+const CRISIS=/suicid|kill(ing)? myself|end(ing)? my life|want to die|self[- ]?harm|hurt(ing)? myself/;
+const C=(name,re,doctor,minor,otc=[])=>({name,re,doctor,minor,otc});
+const CONDITIONS=[
+C("Common cold / flu",/\b(cold|runny nose|sneez|cough|sore throat|flu\b|blocked nose|congestion)/g,"General Physician",true,["Paracetamol for aches or fever, as directed on the pack","Saline nasal spray or steam for a blocked nose","Warm salt-water gargles","Fluids and rest"]),
+C("Fever",/\b(fever|temperature|chills)/g,"General Physician",true,["Paracetamol, following the label dose","Avoid ibuprofen or aspirin until a doctor has ruled out dengue","Drink plenty of fluids","See a doctor if fever is above 39.5°C (103°F) or lasts 3 days"]),
+C("Headache",/\b(headache|head ache|migraine|head pain)/g,"Neurologist",true,["Paracetamol as directed on the pack","Rest in a quiet, dark room","Stay hydrated and limit screen time"]),
+C("Acidity / indigestion",/\b(acidity|heartburn|indigestion|gas\b|bloating|acid reflux)/g,"Gastroenterologist",true,["An antacid, as directed on the pack","Avoid spicy, oily food and late meals","Don't lie down right after eating"]),
+C("Diarrhoea / stomach upset",/\b(diarrh|loose motion|stomach ?(upset|ache|pain)|vomit|nausea)/g,"Gastroenterologist",true,["Oral rehydration solution (ORS), in small frequent sips","Light food such as rice, banana or toast"]),
+C("Allergy",/\b(allerg|itch|hives|rash|watery eyes)/g,"Dermatologist",true,["An antihistamine such as cetirizine or loratadine, as directed","Calamine lotion for itchy skin","Avoid the suspected trigger"]),
+C("Muscle or joint pain",/\b((back|joint|muscle|knee|neck|shoulder) pain|sprain)/g,"Orthopedist",true,["Rest, and ice for the first 48 hours","A pain-relief gel on unbroken skin","Gentle stretching once pain eases"]),
+C("Toothache",/\b(tooth|teeth|gums?\b|dental)/g,"Dentist",true,["Paracetamol for pain, as directed","Warm salt-water rinse","Book a dentist visit even if pain settles"]),
+C("Eye problem",/\b(eyes?\b|vision|blurry)/g,"Ophthalmologist",false),
+C("Ear problem",/\b(ears?\b|earache|ear pain|hearing)/g,"ENT Specialist",false),
+C("Skin condition",/\b(acne|pimple|eczema|skin|hair ?fall)/g,"Dermatologist",false),
+C("Heart-related symptoms",/\b(palpitation|heart\b|blood pressure|bp\b)/g,"Cardiologist",false),
+C("Breathing / lung issue",/\b(asthma|wheez|breath)/g,"Pulmonologist",false),
+C("Urinary problem",/\b(urin|burning pee|kidney)/g,"Urologist",false),
+C("Women's health",/\b(period|menstru|pregnan|pelvic)/g,"Gynecologist",false),
+C("Mental health",/\b(anxi|stress|depress|can'?t sleep|insomnia|panic)/g,"Psychiatrist",false),
+C("Diabetes / sugar",/\b(blood sugar|sugar level|diabet|thirsty)/g,"Endocrinologist",false)];
+const $=id=>document.getElementById(id),result=$("result");
+["Headache","Fever","Cough","Stomach ache","Acidity","Back pain","Toothache","Rash"].forEach(q=>{
+const b=document.createElement("button");b.type="button";b.className="chip";b.textContent="+ "+q;
+b.onclick=()=>{const t=$("symptoms");if(!t.value.toLowerCase().includes(q.toLowerCase()))t.value=(t.value.trim()?t.value.trim()+", ":"")+q.toLowerCase()};$("chips").appendChild(b)});
+const maps=(q,c)=>c?`https://www.google.com/maps/search/${encodeURIComponent(q)}/@${c.lat},${c.lng},14z`:`https://www.google.com/maps/search/${encodeURIComponent(q+" near me")}`;
+const link=(q,c,label)=>`<a class="btn ghost" target="_blank" rel="noopener" href="${maps(q,c)}">${label}</a>`;
+function show(html){result.innerHTML=html;result.scrollIntoView({behavior:"smooth"})}
+function doctors(list,c){$("docList").innerHTML=[...list,"Hospital"].map(s=>`<div class="doc"><strong>${s}</strong>${link(s,c,"Find nearby →")}</div>`).join("")}
+$("symptomForm").addEventListener("reset",()=>{result.innerHTML="";$("formErr").textContent=""});
+$("symptomForm").addEventListener("submit",e=>{
+e.preventDefault();
+const text=$("symptoms").value.trim().toLowerCase().replace(/’/g,"'"),ageRaw=$("age").value,age=Number(ageRaw),sev=+$("severity").value,dur=+$("duration").value;
+$("formErr").textContent="";
+if(CRISIS.test(text)){show(`<div class="card alert"><h2>You don't have to face this alone</h2><p>Please reach out now. Call Tele-MANAS on 14416 (free, 24/7), or 112 if you are in immediate danger. Ask someone you trust to stay with you.</p><a class="btn" href="tel:14416">Call 14416</a><a class="btn ghost" href="tel:112">Call 112</a></div>`);return}
+if(EMERGENCY.some(r=>r.test(text))){show(`<div class="card alert"><h2>Please get help right now</h2><p>Your symptoms may be serious. Call 112 or go to the nearest emergency room.</p><a class="btn" href="tel:112">Call 112</a>${link("emergency hospital",null,"Nearest hospital")}</div>`);return}
+if(!text){$("formErr").textContent="Please describe your symptoms first.";return}
+if(ageRaw===""||age<0||age>120){$("formErr").textContent="Please enter an age from 0 to 120.";return}
+const m=CONDITIONS.map(c=>({c,score:(text.match(c.re)||[]).length})).filter(x=>x.score).sort((a,b)=>b.score-a.score).map(x=>x.c);
+const vulnerable=age<18||age>65;
+const minor=m.length>0&&m.every(c=>c.minor)&&sev<3&&dur<3&&!vulnerable;
+const specialists=vulnerable?[age<18?"Paediatrician":"General Physician"]:m.length?[...new Set(m.slice(0,3).map(c=>c.doctor))]:["General Physician"];
+const label=minor?"Likely minor":(sev===3||age<1)?"See a doctor today":"See a doctor";
+const advice=minor?"This sounds like something you can usually manage at home. If it gets worse, see a doctor.":vulnerable?"Because of age, it's safer to have a doctor check this before taking any medicine.":`We recommend you consult a ${specialists[0]}.`;
+const otc=minor?`<div class="card"><h3>Basic care you can try</h3><ul>${[...new Set(m.flatMap(c=>c.otc))].map(t=>`<li>${t}</li>`).join("")}</ul><p>Read the label and ask a pharmacist first, especially if you are pregnant or breastfeeding, take other medicines, have other illnesses or have allergies.</p></div>`:"";
+show(`<div class="card"><span class="tag">${label}</span><h2>${m.length?"Possibly: "+m.slice(0,2).map(c=>c.name).join(" or "):"We couldn't match your symptoms"}</h2><p>${advice}</p></div>${otc}<div class="card"><h3>Doctors near you</h3><p id="locStatus" role="status"></p><div id="docList"></div><button class="btn" type="button" id="locBtn">Use my location</button></div><p class="muted">General information only, not a medical diagnosis.</p>`);
+doctors(specialists,null);
+$("locBtn").onclick=()=>{const s=$("locStatus");if(!navigator.geolocation){s.textContent="Location isn't supported in this browser.";return}
+s.textContent="Getting your location…";navigator.geolocation.getCurrentPosition(p=>{s.textContent="✓ Using your current location.";doctors(specialists,{lat:p.coords.latitude.toFixed(5),lng:p.coords.longitude.toFixed(5)})},()=>{s.textContent="Location not available. Links will search your general area."})};
+});
 </script>
 </body>
 </html>
