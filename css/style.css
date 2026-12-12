@@ -1,0 +1,821 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #17243a;
+    background: white;
+}
+
+/* Top Bar */
+.top-bar {
+    background: #101827;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 13px 5%;
+    font-size: 12px;
+}
+
+.login {
+    margin-left: auto;
+}
+
+/* Navigation */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    color: #07559b;
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #0873c5;
+}
+
+.appointment {
+    background: #0759a9;
+    color: white;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 30px;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 680px;
+    padding: 100px 8% 190px;
+    display: flex;
+    align-items: center;
+    background: #edf7ff;
+    border-radius: 0 0 55px 55px;
+    overflow: hidden;
+}
+
+.hero-content {
+    width: 50%;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    color: #07599d;
+    background: #d9edfc;
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    color: #111b2b;
+    margin-bottom: 22px;
+}
+
+.plus {
+    color: #e34343;
+}
+
+.light {
+    color: #5483a7;
+    font-weight: 300;
+}
+
+.hero-content > p {
+    color: #687787;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 470px;
+    margin-bottom: 28px;
+}
+
+/* Button */
+.book-btn {
+    display: inline-block;
+    background: #0759a9;
+    color: white;
+    padding: 15px 28px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.book-btn:hover,
+.appointment:hover {
+    background: #043e78;
+}
+
+/* Hero Image */
+.hero-image {
+    width: 50%;
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Reviews */
+.reviews {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.avatars {
+    font-size: 28px;
+}
+
+.reviews p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.stars {
+    color: #f5b800;
+}
+
+.reviews small {
+    color: #687787;
+    font-size: 11px;
+}
+
+/* Feature Cards */
+.features {
+    position: absolute;
+    bottom: 35px;
+    right: 7%;
+    width: 58%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 25px 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.09);
+    z-index: 3;
+}
+
+.feature {
+    width: 31%;
+    padding: 5px 12px;
+    border-right: 1px solid #eee;
+}
+
+.feature:last-child {
+    border: none;
+}
+
+.feature span {
+    font-size: 25px;
+}
+
+.feature h3 {
+    font-size: 14px;
+    margin: 10px 0;
+    color: #172b43;
+}
+
+.feature p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #777;
+}
+
+/* About Section */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 7%;
+    padding: 100px 10%;
+}
+
+.about-image {
+    width: 48%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.about-content {
+    width: 48%;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    margin: 10px 0 20px;
+}
+
+.about-content p {
+    color: #687787;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* Services */
+.services {
+    text-align: center;
+    padding: 75px 8%;
+    background: #f1f8fd;
+}
+
+.services h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #07559b;
+}
+
+.services > p {
+    color: #687787;
+    margin-bottom: 35px;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    background: white;
+    padding: 35px 20px;
+    width: 280px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.service-card span {
+    font-size: 40px;
+}
+
+.service-card h3 {
+    margin: 18px 0 12px;
+    color: #07559b;
+}
+
+.service-card p {
+    color: #687787;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Contact */
+.contact {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.contact h2 {
+    color: #07559b;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #687787;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+footer {
+    background: #101827;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+footer small {
+    color: #b5c4d3;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 65px 7% 230px;
+        gap: 35px;
+    }
+
+    .hero-content,
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .features {
+        width: 86%;
+        right: 7%;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about-image,
+    .about-content {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .top-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    .features {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .feature {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .hero {
+        padding-bottom: 400px;
+    }
+}* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #17243a;
+    background: white;
+}
+
+/* Top Bar */
+.top-bar {
+    background: #101827;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 13px 5%;
+    font-size: 12px;
+}
+
+.login {
+    margin-left: auto;
+}
+
+/* Navigation */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    color: #07559b;
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #0873c5;
+}
+
+.appointment {
+    background: #0759a9;
+    color: white;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 30px;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 680px;
+    padding: 100px 8% 190px;
+    display: flex;
+    align-items: center;
+    background: #edf7ff;
+    border-radius: 0 0 55px 55px;
+    overflow: hidden;
+}
+
+.hero-content {
+    width: 50%;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    color: #07599d;
+    background: #d9edfc;
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    color: #111b2b;
+    margin-bottom: 22px;
+}
+
+.plus {
+    color: #e34343;
+}
+
+.light {
+    color: #5483a7;
+    font-weight: 300;
+}
+
+.hero-content > p {
+    color: #687787;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 470px;
+    margin-bottom: 28px;
+}
+
+/* Button */
+.book-btn {
+    display: inline-block;
+    background: #0759a9;
+    color: white;
+    padding: 15px 28px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.book-btn:hover,
+.appointment:hover {
+    background: #043e78;
+}
+
+/* Hero Image */
+.hero-image {
+    width: 50%;
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Reviews */
+.reviews {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.avatars {
+    font-size: 28px;
+}
+
+.reviews p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.stars {
+    color: #f5b800;
+}
+
+.reviews small {
+    color: #687787;
+    font-size: 11px;
+}
+
+/* Feature Cards */
+.features {
+    position: absolute;
+    bottom: 35px;
+    right: 7%;
+    width: 58%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 25px 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.09);
+    z-index: 3;
+}
+
+.feature {
+    width: 31%;
+    padding: 5px 12px;
+    border-right: 1px solid #eee;
+}
+
+.feature:last-child {
+    border: none;
+}
+
+.feature span {
+    font-size: 25px;
+}
+
+.feature h3 {
+    font-size: 14px;
+    margin: 10px 0;
+    color: #172b43;
+}
+
+.feature p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #777;
+}
+
+/* About Section */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 7%;
+    padding: 100px 10%;
+}
+
+.about-image {
+    width: 48%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.about-content {
+    width: 48%;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    margin: 10px 0 20px;
+}
+
+.about-content p {
+    color: #687787;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* Services */
+.services {
+    text-align: center;
+    padding: 75px 8%;
+    background: #f1f8fd;
+}
+
+.services h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #07559b;
+}
+
+.services > p {
+    color: #687787;
+    margin-bottom: 35px;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    background: white;
+    padding: 35px 20px;
+    width: 280px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.service-card span {
+    font-size: 40px;
+}
+
+.service-card h3 {
+    margin: 18px 0 12px;
+    color: #07559b;
+}
+
+.service-card p {
+    color: #687787;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Contact */
+.contact {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.contact h2 {
+    color: #07559b;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #687787;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+footer {
+    background: #101827;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+footer small {
+    color: #b5c4d3;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 65px 7% 230px;
+        gap: 35px;
+    }
+
+    .hero-content,
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .features {
+        width: 86%;
+        right: 7%;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about-image,
+    .about-content {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .top-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    .features {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .feature {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .hero {
+        padding-bottom: 400px;
+    }
+}
