@@ -1,14 +1,505 @@
-<link rel="stylesheet" href="css/style.css">
-
-<script src="js/script.js"></script>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medical Assistance</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medical Assistance</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f9fd;
+    color: #172b4d;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #0876b9;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172b4d;
+    margin-left: 25px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #0876b9;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 75px 7%;
+    gap: 40px;
+    background: linear-gradient(120deg, #e6f4ff, #ffffff);
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 52px;
+    color: #102c55;
+    margin-bottom: 20px;
+    line-height: 1.15;
+}
+
+.hero-text h1 span {
+    color: #0876b9;
+}
+
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #46566b;
+    margin-bottom: 20px;
+}
+
+.hero-text button {
+    background: #0876b9;
+    color: white;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-text button:hover {
+    background: #075687;
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* ABOUT SECTION */
+
+.about {
+    background: white;
+    padding: 75px 7%;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    color: #0876b9;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #46566b;
+    margin-bottom: 15px;
+}
+
+.about-text h3 {
+    color: #0876b9;
+    font-style: italic;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* VALUES SECTION */
+
+.values {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 35px 7%;
+    background: #f0f8ff;
+    gap: 25px;
+}
+
+.value {
+    text-align: center;
+    min-width: 130px;
+}
+
+.value img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.value h3 {
+    color: #0876b9;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #103c6b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 40px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        margin: 12px 0;
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .hero-text p {
+        font-size: 16px;
+    }
+
+    .about {
+        padding: 45px 6%;
+    }
+
+}
+
+</style>
 </head>
+
 <body>
-    
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        ❤ Medical Assistance
+    </div>
+
+    <button class="menu-btn" id="menuBtn"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="navbar">
+
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="health.html">Health Info</a>
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<!-- INTRODUCTION SECTION -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            Your Health,<br>
+            <span>Our Priority.</span>
+        </h1>
+
+        <p>
+            Welcome to Medical Assistance, your trusted
+            platform for healthcare information and support.
+        </p>
+
+        <p>
+            Our goal is to make medical information and
+            healthcare services more accessible to everyone.
+        </p>
+
+        <button onclick="scrollToAbout()">
+            Explore Our Website →
+        </button>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=900"
+        alt="Doctor in a medical clinic">
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <div class="about-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+        alt="Doctor providing healthcare assistance">
+
+    </div>
+
+    <div class="about-text">
+
+        <h2>Welcome to Medical Assistance!</h2>
+
+        <p>
+            Medical Assistance is a platform designed to make
+            healthcare information and support more accessible
+            to everyone.
+        </p>
+
+        <p>
+            Our goal is to help people find useful medical
+            information, explore healthcare services, and
+            understand the importance of maintaining good health.
+        </p>
+
+        <p>
+            We believe that everyone deserves access to reliable
+            healthcare information. Through our website, users
+            can explore different sections to find the assistance
+            and information they need.
+        </p>
+
+        <h3>Your health is our priority!</h3>
+
+    </div>
+
+</section>
+
+
+<!-- HEALTHCARE VALUES -->
+
+<section class="values">
+
+    <div class="value">
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png"
+        alt="Trusted care">
+        <h3>Trusted Care</h3>
+    </div>
+
+    <div class="value">
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/822/822143.png"
+        alt="Better health">
+        <h3>Better Health</h3>
+    </div>
+
+    <div class="value">
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/476/476863.png"
+        alt="For everyone">
+        <h3>For Everyone</h3>
+    </div>
+
+    <div class="value">
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+        alt="Always here">
+        <h3>Always Here</h3>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Medical Assistance. All Rights Reserved.
+    </p>
+
+    <p>
+        Your Health Matters to Us!
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Scroll to About Section
+
+function scrollToAbout() {
+
+    document.getElementById("about")
+    .scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// Mobile Navigation Menu
+
+const menuBtn = document.getElementById("menuBtn");
+
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", function() {
+
+    navbar.classList.toggle("active");
+
+    const isOpen = navbar.classList.contains("active");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+
+});
+
+
+// Close menu after clicking a link
+
+const navLinks = document.querySelectorAll("#navbar a");
+
+navLinks.forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navbar.classList.remove("active");
+
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+</script>
+
 </body>
 </html>
+
