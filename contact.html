@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Medical Assistance</title>
+<style>
+:root{--bg:#f5faf8;--card:#fff;--ink:#12302c;--muted:#53706b;--brand:#0f766e;--brand2:#115e59;--accent:#c2462b;--soft:#dff3ee;--line:#d3e8e2;--shadow:0 12px 30px rgba(15,70,62,.09)}
+[data-theme=dark]{--bg:#0c1917;--card:#132624;--ink:#e8f5f2;--muted:#a3bfb9;--brand:#2dd4bf;--brand2:#5eead4;--accent:#ff8a6b;--soft:#17332f;--line:#234641;--shadow:0 12px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--brand)}img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:14px max(16px,calc((100% - 1120px)/2))}
+.logo{font-weight:800;font-size:1.2rem;color:var(--brand);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:6px}nav a{text-decoration:none;color:var(--ink);padding:7px 14px;border-radius:99px;font-weight:600}
+nav a:hover,nav a[aria-current=page]{background:var(--soft);color:var(--brand)}
+.icon-btn{background:var(--soft);color:var(--ink);border:0;border-radius:12px;width:42px;height:42px;font-size:1.2rem;cursor:pointer}#menuBtn{display:none}
+.wrap{max-width:1152px;margin:auto;padding:0 16px}section{padding:56px 0}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+.photo{border-radius:28px;box-shadow:var(--shadow);width:100%;height:380px;object-fit:cover;background:linear-gradient(135deg,var(--soft),var(--line))}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.12;margin:14px 0 18px}h1 span{color:var(--brand)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;margin-bottom:10px}h3{margin-bottom:6px}
+.center{text-align:center}.muted,.card p,.lead{color:var(--muted)}.lead{font-size:1.12rem;margin-bottom:14px}
+.tag{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:.8rem;letter-spacing:.08em;padding:6px 14px;border-radius:99px}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:2px solid var(--brand);border-radius:99px;padding:11px 24px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:10px 8px 0 0;transition:.2s}
+[data-theme=dark] .btn{color:#062b26}.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.ghost,[data-theme=dark] .btn.ghost{background:transparent;color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.thumb{width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:14px;background:var(--soft)}
+.band{background:var(--brand2);color:#fff;border-radius:28px;text-align:center;padding:40px 22px;margin:30px 0}
+[data-theme=dark] .band{background:var(--soft);color:var(--ink)}.band .btn{background:#fff;border-color:#fff;color:#115e59}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-top:12px}summary{font-weight:700;cursor:pointer}details p{color:var(--muted);margin-top:8px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:110px;resize:vertical}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{border-top:1px solid var(--line);text-align:center;padding:30px 16px;color:var(--muted);font-size:.93rem;margin-top:30px}
+@media(max-width:800px){.split{grid-template-columns:1fr}.photo{height:260px}section{padding:36px 0}#menuBtn{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--card);padding:12px 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">🩺 Medical Assistance</a>
+<nav id="nav"><a href="index.html">Home</a><a href="aboutpage.html">About</a><a href="informationpage.html">Symptom Checker</a><a href="contact.html" aria-current=page>Contact</a></nav>
+<button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">🌙</button>
+<button class="icon-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+<main class="wrap">
+
+<section class="center"><span class="tag">CONTACT AND HELP</span><h1>Thank you for <span>choosing us</span></h1>
+<p class="lead">Questions or suggestions? We would like to hear from you.</p></section>
+<div class="split" style="align-items:start">
+<form class="card" id="contactForm"><h2>Send a message</h2>
+<label for="n">Your name</label><input id="n" required>
+<label for="m">Message</label><textarea id="m" required></textarea>
+<button class="btn">Open in email app</button><p id="sent" role="status"></p></form>
+<div><div class="card"><h3>Contact us</h3><p><a href="mailto:hardik.sodhi26@pccoepune.org">hardik.sodhi26@pccoepune.org</a></p><p><a href="tel:+919622874481">96228 74481</a><br><a href="tel:+919186236547">91862 36547</a></p></div>
+<div class="card" style="margin-top:20px"><h3 style="color:var(--accent)">Emergency in India? Call 112</h3><p>For urgent medical concerns, contact emergency services or go to the nearest emergency department.</p><p>Feeling unable to cope or thinking of harming yourself? Call Tele-MANAS on <a href="tel:14416">14416</a>.</p><a class="btn" href="tel:112">Call 112</a></div></div></div>
+<section id="faqs"><h2 class="center">Frequently Asked Questions</h2>
+<details><summary>Is this website a replacement for a doctor?</summary><p>No. It gives general information only. A qualified healthcare professional should assess personal health concerns.</p></details>
+<details><summary>What does the Symptom Checker do?</summary><p>It matches words you type to general guidance and a type of healthcare professional. It cannot diagnose illness.</p></details>
+</section>
+
+</main>
+<footer>Educational information only. Not a substitute for professional medical advice.<br>Emergency in India: <a href="tel:112">112</a><br>© 2026 Medical Assistance</footer>
+<script>
+const root=document.documentElement,tb=document.getElementById('themeBtn'),mb=document.getElementById('menuBtn'),nv=document.getElementById('nav');
+function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
+let saved;try{saved=localStorage.getItem('theme')}catch(e){}
+setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+mb.onclick=()=>mb.setAttribute('aria-expanded',nv.classList.toggle('open'));
+nv.onclick=()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+
+document.getElementById('contactForm').onsubmit=e=>{e.preventDefault();
+const n=document.getElementById('n').value.trim(),m=document.getElementById('m').value.trim();
+location.href='mailto:hardik.sodhi26@pccoepune.org?subject='+encodeURIComponent('Website feedback from '+n)+'&body='+encodeURIComponent(m);
+document.getElementById('sent').textContent='Your email app should open. Press send there to deliver the message.'};
+</script>
+</body>
+</html>
