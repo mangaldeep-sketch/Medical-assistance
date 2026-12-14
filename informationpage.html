@@ -307,25 +307,31 @@
   <footer id="contact">Medical Assistance · Contact your local healthcare provider for medical support. For emergencies in India, call 112.</footer>
 
   <script>
-    // 1. Quick symptom options
+    // Medical Assistance: interactive symptom guidance, Asha chat, and map search.
+    // Asha uses the Vercel serverless endpoint /api/asha. No API key belongs in this file.
     const CHIPS = ["Headache", "Fever", "Cough", "Stomach ache", "Acidity", "Back pain", "Toothache", "Rash"];
-    const chipsContainer = document.getElementById("chips-container");
-    const symptomsInput = document.getElementById("symptoms");
-    const ageInput = document.getElementById("age");
-    const durationSelect = document.getElementById("duration");
-    const severitySelect = document.getElementById("severity");
-    const errorMsg = document.getElementById("error-msg");
-    const resultSection = document.getElementById("result-section");
+    const $ = (id) => document.getElementById(id);
+    const chipsContainer = $("chips-container");
+    const symptomsInput = $("symptoms");
+    const ageInput = $("age");
+    const durationSelect = $("duration");
+    const severitySelect = $("severity");
+    const errorMsg = $("error-msg");
+    const resultSection = $("result-section");
+    const chatMessages = $("chat-messages");
+    const chatHistory = [];
     let currentSpecialist = "General Physician";
+    let userCoordinates = null;
+    let sending = false;
 
-    // 2. Theme switch
-    const themeToggle = document.getElementById("theme-toggle");
+    // Theme switch
+    const themeToggle = $("theme-toggle");
     themeToggle.addEventListener("click", () => {
       document.body.classList.toggle("light");
       themeToggle.textContent = document.body.classList.contains("light") ? "🌙" : "🌞";
     });
 
-    // 3. Create clickable symptom chips
+    // Clickable symptom chips
     CHIPS.forEach((symptom) => {
       const button = document.createElement("button");
       button.type = "button";
@@ -333,28 +339,64 @@
       button.textContent = symptom;
       button.addEventListener("click", () => {
         const current = symptomsInput.value.trim();
-        symptomsInput.value = current ? current + ", " + symptom : symptom;
+        if (!current.toLowerCase().includes(symptom.toLowerCase())) {
+          symptomsInput.value = current ? current + ", " + symptom : symptom;
+        }
         symptomsInput.focus();
       });
       chipsContainer.appendChild(button);
     });
 
-    // 4. Simple keyword-based suggestion (not a diagnosis)
-    function checkSymptoms(description, age, severity, duration) {
-      const text = description.toLowerCase();
-      let specialist = "General Physician";
-      if (text.includes("tooth")) specialist = "Dentist";
-      else if (text.includes("rash") || text.includes("skin")) specialist = "Dermatologist";
-      else if (text.includes("stomach") || text.includes("acidity")) specialist = "Gastroenterologist";
-      else if (text.includes("back pain")) specialist = "Orthopedist";
-      else if (text.includes("headache")) specialist = "General Physician";
-      const urgency = severity === 3 || duration >= 8 || age < 5 || age > 75
-        ? "Seek prompt medical advice" : "General guidance";
-      return { specialist, urgency };
+    function getSpecialist(description) {
+      const t = description.toLowerCase();
+      const matches = [
+        [/tooth|teeth|gum|dental|dentist/, "Dentist"],
+        [/rash|itch|acne|skin|eczema|dermatologist/, "Dermatologist"],
+        [/stomach|abdomen|abdominal|acidity|heartburn|digestion/, "General Physician"],
+        [/back pain|knee|joint|bone|sprain|muscle pain/, "Orthopedist"],
+        [/eye|vision|eyelid|ophthalmologist/, "Ophthalmologist"],
+        [/ear|hearing|nose|sinus|throat|ent specialist/, "ENT specialist"],
+        [/cough|breath|wheez|chest congestion/, "General Physician"],
+        [/headache|migraine|dizz|fever|cold|flu/, "General Physician"]
+      ];
+      for (const [pattern, specialist] of matches) if (pattern.test(t)) return specialist;
+      return "General Physician";
     }
 
-    // 5. Validate and show the result
-    document.getElementById("symptom-form").addEventListener("submit", (event) => {
+    function hasEmergencyWarning(description) {
+      const t = description.toLowerCase();
+      const warnings = [
+        /chest pain|pressure in (my )?chest/,
+        /difficulty breathing|trouble breathing|cannot breathe|can't breathe|shortness of breath/,
+        /unconscious|not waking|fainted and not recovering/,
+        /severe bleeding|bleeding that will not stop/,
+        /seizure|convulsion/,
+        /sudden weakness|face drooping|sudden confusion|slurred speech/,
+        /swelling of (the )?(tongue|throat)|throat is closing/
+      ];
+      return warnings.some((pattern) => pattern.test(t));
+    }
+
+    function checkSymptoms(description, age, severity, duration) {
+      const specialist = getSpecialist(description);
+      const emergency = hasEmergencyWarning(description);
+      let urgency = "General guidance";
+      let advice = "This tool cannot identify the cause of symptoms. A healthcare professional can assess them and advise you.";
+      if (emergency) {
+        urgency = "Emergency help may be needed";
+        advice = "Your description includes a warning sign that can need urgent assessment. Contact local emergency services now or go to the nearest emergency department. If you are under 18, tell a trusted adult immediately. Do not rely on this website for emergency care.";
+      } else if (severity === 3 || duration >= 8 || age < 5 || age > 75) {
+        urgency = "Arrange prompt medical advice";
+        advice = "Because of the severity, duration, or age entered, please arrange prompt advice from a qualified healthcare professional. If symptoms worsen or you feel unsafe, seek urgent help.";
+      } else if (severity === 2 || duration >= 5) {
+        urgency = "Consider a medical appointment";
+        advice = "Consider contacting a healthcare professional, especially if symptoms persist, change, or interfere with daily activities.";
+      }
+      return { specialist, urgency, advice, emergency };
+    }
+
+    // Symptom checker
+    $("symptom-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const description = symptomsInput.value.trim();
       const ageValue = ageInput.value;
@@ -365,23 +407,19 @@
         return;
       }
       if (ageValue === "" || !Number.isFinite(age) || age < 0 || age > 120) {
-        errorMsg.textContent = "Please enter an age from 0 to 120.";
+        errorMsg.textContent = "Please enter a valid age from 0 to 120.";
         errorMsg.classList.remove("hidden");
         return;
       }
       errorMsg.classList.add("hidden");
       const assessment = checkSymptoms(description, age, Number(severitySelect.value), Number(durationSelect.value));
       currentSpecialist = assessment.specialist;
-      document.getElementById("result-urgency").textContent = assessment.urgency;
-      document.getElementById("result-summary").textContent =
-        "You entered: " + description + ". This basic keyword checker suggests contacting a " +
-        currentSpecialist + " for an appropriate assessment.";
-      document.getElementById("result-specialist").textContent = currentSpecialist;
+      $("result-urgency").textContent = assessment.urgency;
+      $("result-summary").textContent = assessment.advice + " Your description: " + description;
+      $("result-specialist").textContent = currentSpecialist;
       resultSection.classList.remove("hidden");
     });
 
-    // 6. Chat messages are added as text, not HTML
-    const chatMessages = document.getElementById("chat-messages");
     function appendMessage(sender, message) {
       const bubble = document.createElement("div");
       bubble.className = "message " + (sender === "You" ? "user" : "asha");
@@ -392,53 +430,131 @@
       chatMessages.appendChild(bubble);
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
-    function sendToAsha(message) {
-      appendMessage("You", message);
-      window.setTimeout(() => {
-        appendMessage("Asha", "Thanks for sharing. I can offer general information, but I can't diagnose conditions. A healthcare professional can assess your symptoms and advise you. If you think this is an emergency, call 112 in India.");
-      }, 250);
+
+    function appendDoctorLink(url, label) {
+      const wrap = document.createElement("div");
+      wrap.className = "message asha";
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = label;
+      link.style.color = "var(--teal)";
+      link.style.textDecoration = "underline";
+      wrap.appendChild(link);
+      chatMessages.appendChild(wrap);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
     }
-    document.getElementById("ask-asha-btn").addEventListener("click", () => {
-      const prompt = "I am " + ageInput.value + " years old. My symptoms are: " +
-        symptomsInput.value.trim() + ". The suggested professional is: " + currentSpecialist + ".";
-      document.getElementById("assistant").scrollIntoView({ behavior: "smooth" });
+
+    function doctorSearchUrl(specialty = currentSpecialist) {
+      const place = userCoordinates ? `${userCoordinates.latitude},${userCoordinates.longitude}` : "";
+      const query = `${specialty} doctors clinics ${place}`.trim();
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    function offerDoctorSearch(specialty = currentSpecialist) {
+      appendMessage("Asha", userCoordinates
+        ? `Here is a live map search for ${specialty.toLowerCase()} near your shared location. Check the clinic's credentials, availability and contact details before visiting.`
+        : `I can open a live map search for ${specialty.toLowerCase()}. Share your location for a more local search, or use this general search.`);
+      appendDoctorLink(doctorSearchUrl(specialty), "Open nearby doctor and clinic results ↗");
+    }
+
+    function isDoctorSearchRequest(message) {
+      return /find|search|near me|nearby|doctor|dentist|clinic|hospital|specialist/i.test(message);
+    }
+
+    async function sendToAsha(message) {
+      const cleanMessage = message.trim();
+      if (!cleanMessage || sending) return;
+      appendMessage("You", cleanMessage);
+
+      // For explicit local-provider requests, show real map search results rather than inventing doctors.
+      if (/find|search|near me|nearby/i.test(cleanMessage) && /doctor|dentist|clinic|hospital|specialist/i.test(cleanMessage)) {
+        const requestedSpecialist = getSpecialist(cleanMessage);
+        currentSpecialist = requestedSpecialist;
+        offerDoctorSearch(requestedSpecialist);
+        return;
+      }
+
+      sending = true;
+      const sendButton = $("chat-form").querySelector("button[type='submit']");
+      sendButton.disabled = true;
+      sendButton.textContent = "Thinking…";
+      chatHistory.push({ role: "user", content: cleanMessage });
+      const recentHistory = chatHistory.slice(-12);
+      try {
+        const response = await fetch("/api/asha", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: recentHistory })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Asha could not respond right now.");
+        const answer = typeof data.reply === "string" && data.reply.trim()
+          ? data.reply.trim()
+          : "I couldn't form a response just now. Please try asking in a different way.";
+        chatHistory.push({ role: "assistant", content: answer });
+        appendMessage("Asha", answer);
+      } catch (error) {
+        chatHistory.pop();
+        appendMessage("Asha", error.message || "Connection problem. Please try again in a moment.");
+        if (error.message && /not configured|OPENAI_API_KEY/i.test(error.message)) {
+          appendMessage("Asha", "The website owner still needs to add the OPENAI_API_KEY environment variable in Vercel and redeploy the site.");
+        }
+      } finally {
+        sending = false;
+        sendButton.disabled = false;
+        sendButton.textContent = "Send";
+      }
+    }
+
+    $("ask-asha-btn").addEventListener("click", () => {
+      const prompt = `Please help me understand these symptoms and what next step may be appropriate. Age: ${ageInput.value}. Symptoms: ${symptomsInput.value.trim()}. Duration option: ${durationSelect.options[durationSelect.selectedIndex].text}. Severity: ${severitySelect.options[severitySelect.selectedIndex].text}. The symptom checker suggested this type of professional: ${currentSpecialist}.`;
+      $("assistant").scrollIntoView({ behavior: "smooth" });
       sendToAsha(prompt);
     });
 
-    // Clear all symptom-checker fields and hide the previous result
-    document.getElementById("clear-form").addEventListener("click", () => {
-      document.getElementById("symptom-form").reset();
+    $("clear-form").addEventListener("click", () => {
+      $("symptom-form").reset();
       errorMsg.classList.add("hidden");
       resultSection.classList.add("hidden");
       symptomsInput.focus();
     });
 
-    // Share location only after the user gives browser permission.
-    document.getElementById("share-location").addEventListener("click", () => {
-      const status = document.getElementById("location-status");
+    // Location is optional. Coordinates are used only to build a map search URL in this session.
+    $("share-location").addEventListener("click", () => {
+      const status = $("location-status");
       if (!navigator.geolocation) {
         status.textContent = "Location sharing is not supported by this browser";
+        offerDoctorSearch();
         return;
       }
-      status.textContent = "Requesting location permission...";
+      status.textContent = "Requesting location permission…";
       navigator.geolocation.getCurrentPosition(
         (position) => {
+          userCoordinates = {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude
+          };
           status.textContent = "Location shared for this session";
-          appendMessage("Asha", "Thanks. Your browser shared your location for this session. This demo does not connect to a live clinic directory, so please search an official local healthcare service for current doctors and timings.");
+          offerDoctorSearch();
         },
-        () => { status.textContent = "Location not shared"; },
-        { enableHighAccuracy: false, timeout: 10000 }
+        () => {
+          status.textContent = "Location not shared";
+          appendMessage("Asha", "No problem. You can still search doctors by opening a general map search.");
+          offerDoctorSearch();
+        },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
       );
     });
 
-    // Suggested questions are sent just like typed chat messages.
     document.querySelectorAll(".suggestion").forEach((button) => {
       button.addEventListener("click", () => sendToAsha(button.textContent));
     });
 
-    document.getElementById("chat-form").addEventListener("submit", (event) => {
+    $("chat-form").addEventListener("submit", (event) => {
       event.preventDefault();
-      const input = document.getElementById("chat-input");
+      const input = $("chat-input");
       const message = input.value.trim();
       if (!message) return;
       input.value = "";
